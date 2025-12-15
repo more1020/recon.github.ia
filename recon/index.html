@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+<link rel="stylesheet" href="style.css">
+  <title>Recordatorio 🤍</title>
+  <style>
+    body {
+      font-family: "Times New Roman", serif;
+      text-align: center;
+      background-color: #f9f9f9;
+      margin: 0;
+      padding: 0;
+    }
+    #pantalla1, #pantalla2 {
+      display: none;
+      padding: 40px;
+    }
+    #pantalla1 {
+      display: block;
+    }
+    .poema {
+      text-align: left;
+      margin: 20px auto;
+      width: 60%;
+      font-size: 18px;
+      line-height: 1.6;
+      background: #f5b4b4;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin-top: 20px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      background-color: #4CAF50;
+      color: white;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    img {
+      max-width: 300px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Pantalla inicial -->
+  <div id="pantalla1">
+    <h2>Haz clic para abrir</h2>
+    <button onclick="abrirPantalla2()">Abrir</button>
+  </div>
+
+  <!-- Segunda pantalla -->
+  <div id="pantalla2">
+    <h2>Carta</h2>
+    <img src="imagenes/nuestra foto.jpeg" alt="Imagen poética" width="10%">
+    <div class="poema">
+      <p>Victor🤍</p>
+      <p>
+        No se como empezar, la verdad tu tomaste una desicion hace tiempo de alejarte de mi<br>
+       y no supe como manejar la situcion sentia tantas cosas rabia, nostagia, tristeza, amor <br>
+    y me dije a mi misma esto no puede ser verdad, no creia que enserio te sentias mal y que <br>
+    necesitabas estar solo, pero por alguna razon yo no podia dejarte solo sabiendo que te sentias mal <br>
+    y eso hizo que te alejaras mas de mi, siendo sincera todavia te quiero un monton y se me hace dificil olvidarte, por mas que quiera siempre estas presente ya sea que escuche una cancion me recuerda a ti. <br>
+    Quise olvdarte porque mientras mas me acerco mas te alejas y eso me rompe el corazon saber que poco a poco tu si me estas olvidando y ps me ignoras (eso de ignorarme me duele y me altero que te digo groserias disculpa, jsjs), a veces me pregunto si algunas vez vas a volver, tal vez sigo en el pasado pero como no si me hiciste muy feliz.
+      </p>
+      <p>No se cuales son tus sentimientos, si ya no sientes nada por mi <br>
+    si estas conociendo alguien desconozco, pero me esta costanto aceptar que eres mi ex y te extraño mucho <br>
+Sabes a veces ns si te molesta ya mi presencia porque no es igual haz cambiado mucho conmigo, perdon pero tengo que decirte que te haz portado como un desgraciado conmigo, pero aun no me voy porque te sigo queriendo <br>
+Te dejo una cancion que me dedicaste para que la escuches y recuerdes los buenos momentos que vivimos, esto no lo hago con intension de que regreses conmigo respeto tu desicion y ya haz dejado mas que claro que no quieres volver. solo quise hacerlo
+ </p>
+
+      <p>
+        Con cada palabra escrita<br>
+        te regalo un instante,<br>
+        un suspiro eterno<br>
+        que nunca se desvanece.
+      </p>
+      <p>Con afecto,<br>Tu menor🤍</p>
+    </div>
+    <button onclick="reproducirCancion()">Reproducir Canción 🎵</button>
+    <audio id="audio" src="victor.mp3"></audio>
+  </div>
+
+  <script>
+    function abrirPantalla2() {
+      document.getElementById("pantalla1").style.display = "none";
+      document.getElementById("pantalla2").style.display = "block";
+    }
+
+    function reproducirCancion() {
+      var audio = document.getElementById("audio");
+      audio.play();
+    }
+  </script>
+
+</body>
+</html>

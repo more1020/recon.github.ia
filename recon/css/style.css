@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  
+  <title>Carta Poética Animada</title>
+  <style>
+    body {
+      font-family: "Times New Roman", serif;
+      text-align: center;
+      background-color: #f9f9f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Pantallas */
+    #pantalla1, #pantalla2 {
+      display: none;
+      padding: 40px;
+      min-height: 100vh;
+      transition: opacity 1s ease-in-out;
+    }
+    #pantalla1 {
+      display: block;
+    }
+
+    /* Animaciones */
+    .fade-in {
+      animation: fadeIn 2s forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-up {
+      animation: slideUp 1.5s ease forwards;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(100px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Poema */
+    .poema {
+      text-align: left;
+      margin: 20px auto;
+      width: 60%;
+      font-size: 18px;
+      line-height: 1.6;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      opacity: 0;
+    }
+
+    /* Botones */
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin-top: 20px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      background-color: #4CAF50;
+      color: white;
+      transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #45a049;
+      transform: scale(1.1);
+    }
+
+    /* Imagen */
+    img {
+      max-width: 300px;
+      border-radius: 10px;
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Pantalla inicial -->
+  <div id="pantalla1">
+    <h2 class="fade-in">Haz clic para abrir la carta poética</h2>
+    <button onclick="abrirPantalla2()">Abrir Carta</button>
+  </div>
+
+  <!-- Segunda pantalla -->
+  <div id="pantalla2">
+    <h2 class="fade-in">Carta Poética</h2>
+    <img src="imagen.jpg" alt="Imagen poética" id="imagen">
+    <div class="poema" id="poema">
+      <p>Querida alma,</p>
+      <p>
+        En este rincón del tiempo<br>
+        te envío versos que abrazan,<br>
+        como cartas que viajan<br>
+        más allá de la distancia.
+      </p>
+      <p>
+        Con cada palabra escrita<br>
+        te regalo un instante,<br>
+        un suspiro eterno<br>
+        que nunca se desvanece.
+      </p>
+      <p>Con afecto,<br>Tu poeta invisible</p>
+    </div>
+    <button onclick="reproducirCancion()">Reproducir Canción 🎵</button>
+    <audio id="audio" src="cancion.mp3"></audio>
+  </div>
+
+  <script>
+    function abrirPantalla2() {
+      document.getElementById("pantalla1").style.display = "none";
+      const pantalla2 = document.getElementById("pantalla2");
+      pantalla2.style.display = "block";
+
+      // Animar elementos
+      document.getElementById("imagen").classList.add("fade-in");
+      document.getElementById("poema").classList.add("slide-up");
+    }
+
+    function reproducirCancion() {
+      var audio = document.getElementById("audio");
+      audio.play();
+    }
+  </script>
+
+</body>
+</html>
